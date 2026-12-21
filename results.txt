@@ -1,0 +1,23 @@
+PASS: maps, wrap, head clash, inputs, body, growth, speed, bonus, self, timeout
+seed  1   steps  640   score  79
+seed  2   steps 1452   score 158
+seed  3   steps 2136   score 248
+seed  4   steps 2203   score 205
+seed  5   steps 1915   score 218
+seed  6   steps 1619   score 204
+seed  7   steps 1853   score 206
+seed  8   steps 1084   score 136
+seed  9   steps 2599   score 273
+seed 10   steps 1152   score 154
+seed 11   steps 2125   score 221
+seed 12   steps 1828   score 223
+seed 13   steps 1652   score 206
+seed 14   steps 1245   score 151
+seed 15   steps 1757   score 199
+seed 16   steps 1518   score 183
+seed 17   steps  459   score  66
+seed 18   steps 2367   score 255
+seed 19   steps  887   score  94
+seed 20   steps  439   score  65
+mean steps = 1546.50 (cap 3000)
+100 rounds: BFS 10, cautious 11, draws 79

@@ -1,0 +1,10 @@
+*.exe
+*.o
+*.obj
+*.raw
+*.mp4
+*.zip
+high.txt
+history.txt
+.vscode/*
+!.vscode/tasks.json
