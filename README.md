@@ -2,7 +2,7 @@
 
 ## 先跑起来
 
-从 GitHub 下载的源码不含可执行文件和视频。在 Windows 上安装 MinGW-w64 GCC 后，先双击 build.bat 生成 Snake.exe。已有完整作业压缩包的同学可以直接运行。
+在 GitHub 仓库首页点击 **Code → Download ZIP** 下载完整项目，内含 Windows 游戏程序 `Snake.exe`、地图文件夹 `maps` 和演示视频 `Demo.mp4`。运行游戏无需安装编译器。
 
 1. 如果拿到的是 ZIP，先解压整个文件夹。双击 Snake.exe，保留旁边的 maps 文件夹。推荐在可写的 Windows 10/11 文件夹中运行。
 2. 按 1、2、3 选择单人、双人、AI，左右键切换地图，回车开始。菜单也支持鼠标点击。

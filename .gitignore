@@ -3,6 +3,8 @@
 *.obj
 *.raw
 *.mp4
+!/Snake.exe
+!/Demo.mp4
 *.zip
 high.txt
 history.txt
