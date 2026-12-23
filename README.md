@@ -10,6 +10,23 @@
 4. 结算后按 Enter 继续，R 回放刚结束的一局。回放只保留最近一局，最多 60000 步，关闭程序后清空。菜单按 T 运行当前地图的 AI 百局赛。
 5. 单人刷新纪录后生成 high.txt，双人每局结束追加 history.txt。points 是当局食物分，wins 是累计局分，FINAL 表示整场结束。中途退回菜单放弃当前局。
 
+## 同一局域网的两台电脑
+
+两台 Windows 电脑解压同一版本，各自运行 Snake.exe。只在可信局域网内使用，连接没有密码和加密。
+
+1. 主机用左右键选地图，按 H，按 Tab 选与队友同网段的 IPv4，回车建房。127.0.0.1 仅用于同一台电脑测试。
+2. 客机按 J，输入主机显示的 IPv4，按回车。输错可按退格。
+3. 双方连接后，主机按 Enter 开始。主机用 WASD，客机用方向键。主机按空格暂停或继续，结算后按 R 回放或 Enter 继续。战绩由主机保存。
+4. 任一方按 Esc 会断开。连接失败时检查 IP、网络是否允许设备互访、主机是否允许游戏在专用网络接收 TCP 39119。无需关闭防火墙。断开后重新建房。
+
+## 双人道具
+
+本地双人和局域网默认开启，主菜单按 I 切换。联机以主机设置为准。单人、AI 和百局赛保持原规则。
+
+- 快让自己接下来 20 步的移动间隔变为基础值的 2/3，慢变为 3/2。再次拾取会替换效果并重新计步。
+- 剪让对手立即缩短两节，最短保留三节。道具不加分。底部显示各自长度、移动间隔和效果剩余步数。
+- 经典围墙开局，绿蛇按 S，蓝蛇按 ↑，通常可观察变速和剪短。食物占位时道具会换位置。
+
 ## 在 VS Code 里修改
 
 用“文件 → 打开文件夹”打开 Snake。先关闭正在运行的游戏，按 Ctrl+Shift+B 或双击 build.bat，然后重新打开 Snake.exe。脚本优先使用本机 D:\msys64\ucrt64\bin 下的 GCC，其他电脑可把 MinGW-w64 GCC 加入 PATH。源码用 UTF-8 保存。
@@ -19,7 +36,7 @@
 Demo.mp4 是带中文字幕的无声演示。要重新制作，可在配置了 GCC 和 FFmpeg 的终端进入本目录，执行以下命令。录制会覆盖 Demo.mp4 并输出两张调试用的 raw 帧，运行游戏无需 FFmpeg。
 
 ```powershell
-gcc video.c game.c ai.c -O2 -lgdi32 -lwinmm -o video.exe
+gcc video.c game.c ai.c net.c -O2 -lgdi32 -lwinmm -lws2_32 -liphlpapi -o video.exe
 .\video.exe
 ```
 
@@ -29,7 +46,11 @@ gcc video.c game.c ai.c -O2 -lgdi32 -lwinmm -o video.exe
 
 - A 先看 at、turn、tick。用纸画一个长度为 4 的数组，演算一次普通移动和一次吃果。尝试把初始间隔从 180 改成 220，观察变化，再恢复。
 - B 先看 ai.c 的 search。画一个 5×5 迷宫，在每格写上到起点的步数。再看 plan 怎样从食物倒着找到第一步。按 V 对照路线。
-- C 先看 main.c 的 key、advance、finish、save，再看 game.c 的 load。先理解按键如何传给两条蛇，最后再读窗口与绘图代码。试着改一个障碍并重新开局。
+- C 先看 main.c 的 key、advance、finish、save，再看 game.c 的 load。先理解按键如何传给两条蛇，最后再读窗口与绘图代码。再看 net.c 的 connectGame、pollGame 和 main.c 的 receiveNetwork、syncGame，跟踪一个方向键怎样从客机传到主机。
+
+## 自动复测
+
+安装 GCC 后运行 test.bat 检查规则和 AI，结果写入 results.txt。在 PowerShell 中运行 .\net_test.ps1 可启动两个进程，通过 127.0.0.1 测试联机。请先退出占用该端口的房间。测试不会写入个人战绩。
 
 ## 现场演示
 

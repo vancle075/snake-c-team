@@ -1,4 +1,5 @@
 PASS: maps, wrap, head clash, inputs, body, growth, speed, bonus, self, timeout
+PASS: items, separate timers, cut limit, expiration, stationary tail, 500 spawn seeds
 seed  1   steps  640   score  79
 seed  2   steps 1452   score 158
 seed  3   steps 2136   score 248

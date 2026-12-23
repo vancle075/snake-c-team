@@ -1,4 +1,4 @@
-// 可选的演示录制工具。编译时只链接 game.c 和 ai.c。
+// 可选的演示录制工具。编译时按 README 链接游戏和网络模块。
 // 将窗口绘制函数复用到离屏画布，不需要控制鼠标或键盘。
 #define VIDEO
 #include "main.c"
@@ -49,10 +49,16 @@ int main(void){
     assert(g.dead==3);
     scene(5,L"两条蛇同时死亡，局分仍为 0 比 0，平局重赛。");
     key(VK_RETURN);key('S');key(VK_UP);
-    scene(2,L"同一步分别输入 S 和上方向键，两条蛇独立转向。");
+    scene(1,L"绿蛇按 S 吃到慢，蓝蛇按 ↑ 吃到快。各自变速 20 步。");
+    assert(g.p[0].boost<0 && g.p[1].boost>0);
+    key(VK_SPACE);
+    scene(4,L"快缩短移动间隔，慢延长移动间隔。主菜单按 I 可关闭道具。");
+    key(VK_SPACE);
+    scene(2,L"绿蛇拿到剪，蓝蛇缩短至 3 节。");
+    assert(g.p[1].len==3);
     assert(wins[0]==1);
     scene(4,L"P2 先撞上边界，P1 赢得第一局。");
-    key(VK_RETURN);key('S');key(VK_UP);scene(2,L"下一局重新生成蛇身，保留局分。");
+    key(VK_RETURN);key('S');key(VK_UP);scene(3,L"下一局重新生成蛇身，保留局分。");
     assert(wins[0]==2);
     scene(5,L"P1 先拿到两胜，整场结束。正式游戏会把每局战绩写入 history.txt。");
     key(VK_ESCAPE);key(VK_RIGHT);key(VK_RIGHT);key('3');
@@ -76,6 +82,17 @@ int main(void){
     scene(10,L"验收复测可运行 test.bat，查看障碍地图 20 局的步数和平均值。");
     scene(8,L"演示使用固定种子与脚本输入，按每秒 6 步展示。实际游戏会随长度加速。");
     scene(7,L"按 Esc 返回主菜单。选择模式与地图后，按 Enter 即可开始新一局。");
+    key(VK_ESCAPE);
+    WSADATA w;
+    assert(!WSAStartup(MAKEWORD(2,2),&w));
+    socketOK=1;
+    key('H'); ipIndex=ipCount-1;
+    scene(6,L"07    联机    /    主机按 H，Tab 选局域网地址，回车建房。127.0.0.1 仅供本机测试。");
+    key(VK_ESCAPE); key('J');
+    strcpy(address,"127.0.0.1");
+    scene(6,L"客机按 J，输入主机的局域网 IPv4 后回车。双方连接后由主机按回车开局。");
+    key(VK_ESCAPE);
+    WSACleanup();
     fprintf(stderr,"%d frames\n",count);
     return _pclose(stream);
 }
